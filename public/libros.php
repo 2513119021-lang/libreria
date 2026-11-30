@@ -30,7 +30,7 @@ $libros = $repositorio->obtenerTodos();
 
     <main>
         <a href="alta-libro.php" class="boton-agregar">Agregar libro +</a>
-        <section class="tarjetas-libros">
+        <section class="tarjetas-productos">
             <?php foreach ($libros as $libro): ?>
                 <?php mostrarTarjetaLibro($libro, 2) ?>
             <?php endforeach; ?>
