@@ -27,12 +27,12 @@ class RepositorioLibro{
     }
 
     public function buscarPorId(int $id): Libro{
-        foreach($this->libros as $libro){
+        foreach($this->obtenerTodos() as $libro){
             if($libro->obtenerId() === $id){
                 return $libro;
             }
         }
-        throw new Exception("Libro no encontrado");
+        throw new OutOfBoundsException("No existe un libro con id $id.");
     }
 
     public function obtenerGeneros(): array{

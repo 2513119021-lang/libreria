@@ -6,9 +6,11 @@ require_once __DIR__ . '/../src/datos/RepositorioLibro.php';
 $repositorio = new RepositorioLibro();
 
 echo '<pre>';
-foreach ($repositorio->obtenerTodos() as $libro) {
-    echo $libro->obtenerId() . ' | '
-        . $libro->obtenerTitulo() . ' | '
-        . $libro->obtenerPrecioFormateado() . "\n";
+echo 'Busco el id 3: ' . $repositorio->buscarPorId(3)->obtenerTitulo() . "\n";
+
+try {
+    $repositorio->buscarPorId(9999);
+} catch (OutOfBoundsException $error) {
+    echo 'Busco el id 9999: ' . $error->getMessage() . "\n";
 }
 echo '</pre>';
