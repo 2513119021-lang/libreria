@@ -35,6 +35,15 @@ class RepositorioLibro{
         throw new OutOfBoundsException("No existe un libro con id $id.");
     }
 
+    public function obtenerPorId(int $id): ?Libro{
+        foreach($this->obtenerTodos() as $libro){
+            if($libro->obtenerId() === $id){
+                return $libro;
+            }
+        }
+        return null;
+    }
+
     public function obtenerGeneros(): array{
         $generos = [];
         foreach($this->libros as $libro){
