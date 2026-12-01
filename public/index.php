@@ -3,9 +3,19 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/datos/RepositorioLibro.php';
 require_once __DIR__ . '/../src/utilidades/vistas.php';
+require_once __DIR__ . '/../src/datos/conectar.php';
+require_once __DIR__ . '/../src/datos/AccesoDatosException.php';
+require_once __DIR__ . '/../src/datos/LibroDAO.php';
 
-$repositorio = new RepositorioLibro();
-$destacados = array_slice($repositorio->obtenerTodos(), 0, 3);
+$destacados = [];
+$servicioDisponible = true;
+
+try {
+    $destacados = array_slice((new LibroDAO(conectar()))->obtenerTodos(), 0, 3);
+} catch (AccesoDatosException $error) {
+    $servicioDisponible = false;
+    marcarServicioNoDisponible();
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -34,12 +44,15 @@ $destacados = array_slice($repositorio->obtenerTodos(), 0, 3);
             <a href="libros.php" class="boton-agregar">Ver catálogo</a>
         </div>
 
-        <section class="tarjetas-productos">
-            <h2>Libros destacados</h2>
+        <?php if ($servicioDisponible): ?>
+        <section class="tarjetas-libros">
             <?php foreach ($destacados as $libro): ?>
                 <?php mostrarTarjetaLibro($libro, 3); ?>
             <?php endforeach; ?>
         </section>
+        <?php else: ?>
+            <?php mostrarAvisoServicio(); ?>
+        <?php endif; ?>
     </main>
     <footer>
         <p>&copy; 2024 Tienda Tec. Todos los derechos reservados.</p>

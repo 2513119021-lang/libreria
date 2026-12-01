@@ -1,21 +1,26 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../src/datos/RepositorioLibro.php';
+require_once __DIR__ . '/../src/datos/conectar.php';
+require_once __DIR__ . '/../src/datos/AccesoDatosException.php';
+require_once __DIR__ . '/../src/datos/LibroDAO.php';
 require_once __DIR__ . '/../src/utilidades/vistas.php';
 
-$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$idSolicitado = (int) filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 
-$repositorio = new RepositorioLibro();
-$libro = $repositorio->obtenerPorId($id);
-
-if ($libro === null) {
+$libroEncontrado = true;
+$servicioDisponible = true;
+try {
+    $libro = (new LibroDAO(conectar()))->buscarPorId($idSolicitado);
+} catch (OutOfBoundsException $error) {
+    $libroEncontrado = false;
     http_response_code(404);
-    $tituloPagina = 'Libro no encontrado';
-} else {
-    $tituloPagina = $libro->obtenerTitulo();
+} catch (AccesoDatosException $error) {
+    $servicioDisponible = false;
+    marcarServicioNoDisponible();
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,20 +44,17 @@ if ($libro === null) {
 
     <main>
         <a class="boton-volver" href="libros.php">Volver al catálogo</a>
-
-        <?php if ($libro === null): ?>
-            <h2>Libro no encontrado</h2>
-            <p>El libro que buscas no existe.</p>
+        <?php if (!$servicioDisponible): ?>
+        <h1>Catálogo no disponible</h1>
+        <?php mostrarAvisoServicio(); ?>
+        <?php elseif ($libroEncontrado): ?>
+        <h1><?= escapar($libro->obtenerTitulo()) ?></h1>
+        <p>Precio: <?= $libro->obtenerPrecioFormateado() ?></p>
+        <?php mostrarDisponibilidad($libro); ?>
         <?php else: ?>
-            <h2><?= escapar($libro->obtenerTitulo()) ?></h2>
-            <div>
-                <img src="<?= escapar($libro->obtenerImagen()) ?>" alt="Portada de <?= escapar($libro->obtenerTitulo()) ?>">
-                <p>Autor: <?= escapar($libro->obtenerAutor()) ?></p>
-                <p>Género: <?= escapar($libro->obtenerGenero()->obtenerNombre()) ?></p>
-                <p>Precio: <?= $libro->obtenerPrecioFormateado() ?></p>
-                <p>Descripción: <?= escapar($libro->obtenerDescripcion()) ?></p>
-                <?php mostrarDisponibilidad($libro) ?>
-            </div>
+        <h1>Libro no encontrado</h1>
+        <p>El libro que buscas no existe o ya no está disponible.</p>
+        <a href="libros.php">Volver al catálogo</a>
         <?php endif; ?>
     </main>
 
