@@ -1,12 +1,14 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../src/datos/RepositorioLibro.php';
+require_once __DIR__ . '/../src/datos/conectar.php';
 require_once __DIR__ . '/../src/utilidades/vistas.php';
 
-$repositorio = new RepositorioLibro();
-$libros = $repositorio->obtenerTodos();
+$pdo = conectar();
+$stmt = $pdo->query("SELECT id, titulo, autor, precio, descripcion, imagen, stock FROM libros ORDER BY titulo");
+$libros = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -32,7 +34,7 @@ $libros = $repositorio->obtenerTodos();
         <a href="alta-libro.php" class="boton-agregar">Agregar libro +</a>
         <section class="tarjetas-productos">
             <?php foreach ($libros as $libro): ?>
-                <?php mostrarTarjetaLibro($libro, 2) ?>
+                <?php mostrarTarjetaLibro($libro, 2); ?>
             <?php endforeach; ?>
         </section>
     </main>
