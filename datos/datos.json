@@ -7,7 +7,8 @@
       "genero": "Realismo Magico",
       "precio": 299,
       "descripcion": "Obra maestra de la literatura latinoamericana.",
-      "stock": 15
+      "stock": 15,
+      "imagen": "https://placehold.co/200x150?text=Cien+Anos"
     },
     {
       "id": 2,
@@ -16,7 +17,8 @@
       "genero": "Novela Clasica",
       "precio": 350,
       "descripcion": "Las aventuras del ingenioso hidalgo.",
-      "stock": 10
+      "stock": 10,
+      "imagen": "https://placehold.co/200x150?text=Don+Quijote"
     },
     {
       "id": 3,
@@ -25,7 +27,38 @@
       "genero": "Fabula",
       "precio": 199,
       "descripcion": "Un viaje filosofico y poetico.",
-      "stock": 25
+      "stock": 25,
+      "imagen": "https://placehold.co/200x150?text=El+Principito"
+    },
+    {
+      "id": 4,
+      "titulo": "Harry Potter y la piedra filosofal",
+      "autor": "J.K. Rowling",
+      "genero": "Fantasia",
+      "precio": 499,
+      "descripcion": "Un joven descubre que es mago.",
+      "stock": 0,
+      "imagen": "https://placehold.co/200x150?text=Harry+Potter"
+    },
+    {
+      "id": 5,
+      "titulo": "Orgullo y prejuicio",
+      "autor": "Jane Austen",
+      "genero": "Novela Clasica",
+      "precio": 349,
+      "descripcion": "Elizabeth Bennet y el señor Darcy.",
+      "stock": 12,
+      "imagen": "https://placehold.co/200x150?text=Orgullo+y+prejuicio"
+    },
+    {
+      "id": 6,
+      "titulo": "El Hobbit",
+      "autor": "J.R.R. Tolkien",
+      "genero": "Fantasia",
+      "precio": 429,
+      "descripcion": "Bilbo Bolson y su aventura con los enanos.",
+      "stock": 8,
+      "imagen": "https://placehold.co/200x150?text=El+Hobbit"
     }
   ]
 }
